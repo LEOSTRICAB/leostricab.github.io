@@ -6,7 +6,7 @@ const BOOKING_ENDPOINT = "https://script.google.com/macros/s/AKfycbxfSMZdDr1sGWC
 // 2) OWNER_EMAIL: backup route via FormSubmit.co if the Apps Script is down.
 //    You can paste FormSubmit's random alias string here instead of the email
 //    address so the address isn't visible in the code.
-const OWNER_EMAIL = "joannaleeuy@gmail.com";
+const OWNER_EMAIL = "763e1c6c4f10cfd0e00abe4d72f50bb1"; // FormSubmit alias (hides the real address)
 const BUSINESS_PHONE = "0991 961 4644";
 // ================================================================
 
