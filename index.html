@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leo's Tricab – Book a Tricab in Tagbilaran City, Bohol</title>
+  <meta name="description" content="Book a friendly, reliable tricab ride in Tagbilaran City, Bohol. City rides, round trips, Bohol tours and special trips with Leo's Tricab, Body #1325.">
+  <meta name="theme-color" content="#0D7A3E">
+  <link rel="icon" type="image/png" href="assets/badge.png">
+  <link rel="apple-touch-icon" href="assets/badge.png">
+  <meta property="og:title" content="Leo's Tricab – Reliable Rides, Every Time!">
+  <meta property="og:description" content="Book a tricab ride in Tagbilaran City, Bohol.">
+  <meta property="og:image" content="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="#top" class="brand" aria-label="Leo's Tricab home">
+        <img src="assets/wordmark.png" alt="Leo's Tricab" width="200" height="48">
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#services">Services</a>
+        <a href="#fares">Fares</a>
+        <a href="#contact">Contact</a>
+        <a href="#book" class="btn btn-small">Book Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow">Tagbilaran City, Bohol · Body #1325</p>
+          <h1>Reliable Rides, <span class="hl">Every Time!</span></h1>
+          <p class="lead">Hi! I'm Leo 😊 – your friendly local tricab driver. Book a ride around Tagbilaran, a round trip, or a custom tour of Bohol in just a minute.</p>
+          <div class="hero-actions">
+            <a href="#book" class="btn btn-yellow">Book a Ride</a>
+            <a href="tel:+639919614644" class="btn btn-ghost">📞 Call Leo</a>
+          </div>
+          <p class="hours">Open daily, 7:00 AM – 9:00 PM</p>
+        </div>
+        <div class="hero-logo">
+          <img src="assets/logo.png" alt="Leo's Tricab – Transport &amp; Booking logo" width="424" height="312">
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="section">
+      <div class="wrap">
+        <h2>What we offer</h2>
+        <p class="section-sub">One driver, one tricab, and friendly service from start to finish.</p>
+        <div class="cards">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🛺</div>
+            <h3>One-way rides</h3>
+            <p>Quick trips around Tagbilaran City: to work, school, the market, the mall or your hotel.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🔁</div>
+            <h3>Round trips</h3>
+            <p>Need a ride there and back? Leo can take you and bring you home again.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🌴</div>
+            <h3>Bohol tours</h3>
+            <p>Customized tours around Bohol. Tell us where you'd like to go and we'll prepare a quotation.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🧳</div>
+            <h3>Special trips</h3>
+            <p>Port pickups, luggage runs and trips outside the city. The price is agreed before the trip.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fares -->
+    <section id="fares" class="section section-mint">
+      <div class="wrap">
+        <h2>Fares</h2>
+        <p class="section-sub">We follow the official Tagbilaran City tricycle fare (provisional rate, effective September 28, 2026). Fares may change when the city updates them.</p>
+        <div class="fare-grid">
+          <div class="fare-box">
+            <h3>Regular</h3>
+            <p class="price">₱20<span>.00</span></p>
+            <p>first km, then ₱2.00 per additional km</p>
+          </div>
+          <div class="fare-box">
+            <h3>Students, seniors &amp; PWDs</h3>
+            <p class="price">₱16<span>.00</span></p>
+            <p>first km, then ₱1.60 per additional km (20% off)</p>
+          </div>
+          <div class="fare-box fare-list">
+            <h3>Other charges</h3>
+            <ul>
+              <li>Late-night from the wharf (10 PM – 4 AM): <b>+₱5.00</b></li>
+              <li>Luggage 10–25 kg: <b>₱10.00</b></li>
+              <li>Luggage 26–50 kg: <b>₱20.00</b></li>
+              <li>Tours &amp; special trips: <b>quoted before the trip</b></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking -->
+    <section id="book" class="section">
+      <div class="wrap narrow">
+        <h2>Book your ride</h2>
+        <p class="section-sub">Fill in the form and Leo will get back to you to confirm.</p>
+
+        <div class="notice" role="note">
+          <b>Please note:</b> bookings are <b>subject to driver confirmation</b>. Your ride is only confirmed once Leo messages or calls you back.
+        </div>
+
+        <form id="booking-form" novalidate>
+          <div class="grid-2">
+            <label>Full name *
+              <input type="text" name="name" autocomplete="name" required maxlength="80" placeholder="e.g. Maria Santos">
+            </label>
+            <label>Contact number *
+              <input type="tel" name="phone" autocomplete="tel" required inputmode="tel" pattern="^[0-9+\-\s()]{7,20}$" placeholder="e.g. 0917 123 4567">
+            </label>
+          </div>
+
+          <label>Email <span class="opt">(optional – for a booking confirmation email)</span>
+            <input type="email" name="email" autocomplete="email" maxlength="100" placeholder="you@example.com">
+          </label>
+
+          <div class="grid-2">
+            <label>Pickup location *
+              <input type="text" name="pickup" required maxlength="150" placeholder="e.g. Tagbilaran City Port">
+            </label>
+            <label>Destination *
+              <input type="text" name="destination" required maxlength="150" placeholder="e.g. Island City Mall">
+            </label>
+          </div>
+
+          <fieldset class="trip-types">
+            <legend>Trip type *</legend>
+            <label class="chip"><input type="radio" name="trip_type" value="One-way" required checked><span>One-way</span></label>
+            <label class="chip"><input type="radio" name="trip_type" value="Round trip"><span>Round trip</span></label>
+            <label class="chip"><input type="radio" name="trip_type" value="Tour"><span>Tour</span></label>
+            <label class="chip"><input type="radio" name="trip_type" value="Special trip"><span>Special trip</span></label>
+          </fieldset>
+
+          <div class="grid-3">
+            <label>Date *
+              <input type="date" name="date" required>
+            </label>
+            <label>Time *
+              <input type="time" name="time" required>
+            </label>
+            <label>Passengers *
+              <input type="number" name="passengers" required min="1" max="10" value="1" inputmode="numeric">
+            </label>
+          </div>
+
+          <label>Additional requests <span class="opt">(optional)</span>
+            <textarea name="requests" rows="3" maxlength="600" placeholder="Luggage, places to visit for a tour, student/senior/PWD discount, etc."></textarea>
+          </label>
+
+          <!-- Spam trap: real people never see or fill this -->
+          <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+
+          <button type="submit" class="btn btn-yellow btn-block" id="submit-btn">Send Booking Request</button>
+          <p class="fine">By sending, you agree that Leo may call or message you about this booking. Bookings are subject to driver confirmation.</p>
+        </form>
+
+        <div class="success" id="success" hidden tabindex="-1">
+          <div class="success-icon" aria-hidden="true">🎉</div>
+          <h3>Thank you, <span id="s-name"></span>!</h3>
+          <p>We've received your booking request <b id="s-ref"></b>. Leo will check his schedule and contact you at <b id="s-phone"></b> to confirm your ride.</p>
+          <p class="s-email" id="s-email" hidden>A copy has been sent to your email.</p>
+          <div class="notice">Your ride is <b>not yet confirmed</b> until Leo gets back to you. Need it urgently? Call or text <a href="tel:+639919614644">0991 961 4644</a>.</div>
+          <button type="button" class="btn btn-ghost-dark" id="new-booking">Make another booking</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section section-green">
+      <div class="wrap contact-inner">
+        <div>
+          <h2>Talk to Leo</h2>
+          <p>Questions, tours or urgent rides? Call or send a text message. Leo answers from 7:00 AM to 9:00 PM.</p>
+          <p class="phone-big">0991 961 4644</p>
+        </div>
+        <div class="contact-actions">
+          <a href="tel:+639919614644" class="btn btn-yellow">📞 Call Now</a>
+          <a href="sms:+639919614644" class="btn btn-ghost">💬 Send a Text</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <img src="assets/badge.png" alt="" width="48" height="48">
+      <p>© <span id="year"></span> Leo's Tricab · Transport &amp; Booking · Tagbilaran City, Bohol · Body #1325</p>
+    </div>
+  </footer>
+
+  <!-- Sticky book button on phones -->
+  <a href="#book" class="sticky-book">Book Now</a>
+
+  <script src="script.js"></script>
+</body>
+</html>
