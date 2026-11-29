@@ -147,6 +147,12 @@ form.addEventListener("submit", async (e) => {
     success.scrollIntoView({ behavior: "smooth", block: "center" });
   } catch (err) {
     console.error("Booking failed:", err);
+    if (/activat/i.test(err.message)) {
+      // FormSubmit hasn't been activated yet: the owner must click the link in
+      // the "Activate Form" email that FormSubmit just sent to OWNER_EMAIL.
+      showError("Online booking is almost ready – it just needs to be activated by the owner. For now, please call or text Leo at " + BUSINESS_PHONE + ".");
+      return;
+    }
     showError("Sorry, we couldn't send your booking right now. Please try again, or call or text Leo at " + BUSINESS_PHONE + ".");
   } finally {
     submitBtn.disabled = false;
