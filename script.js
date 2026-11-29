@@ -1,9 +1,11 @@
 // ===== SETTINGS – the only part you normally need to change =====
-// Where booking emails go. FormSubmit.co sends every booking to this address
-// (free, no account). After the first booking, FormSubmit emails you an
-// "Activate Form" link – click it once, then bookings start arriving.
-// Tip: after activating, FormSubmit gives you a random string you can paste
-// here instead of the email address, so the address isn't visible in the code.
+// 1) BOOKING_ENDPOINT: the Google Apps Script web app URL (ends in /exec).
+//    It emails the owner and customer, adds the booking to Notion and creates
+//    a Zammad ticket – 24/7, free. Leave "" to use only FormSubmit below.
+const BOOKING_ENDPOINT = "";
+// 2) OWNER_EMAIL: backup route via FormSubmit.co if the Apps Script is down.
+//    You can paste FormSubmit's random alias string here instead of the email
+//    address so the address isn't visible in the code.
 const OWNER_EMAIL = "joannaleeuy@gmail.com";
 const BUSINESS_PHONE = "0991 961 4644";
 // ================================================================
@@ -81,7 +83,7 @@ form.addEventListener("submit", async (e) => {
   const problem = validate();
   if (problem) return showError(problem);
 
-  if (OWNER_EMAIL.startsWith("REPLACE_")) {
+  if (!BOOKING_ENDPOINT && (!OWNER_EMAIL || OWNER_EMAIL.startsWith("REPLACE_"))) {
     return showError("Online booking isn't set up yet. Please call or text Leo at " + BUSINESS_PHONE + ".");
   }
 
@@ -123,19 +125,34 @@ form.addEventListener("submit", async (e) => {
       `${BUSINESS_PHONE} (7:00 AM – 9:00 PM).\n\n– Leo, Leo's Tricab`;
   }
 
+  // Plain fields for the Google Apps Script backend (it builds its own emails).
+  const raw = {
+    ref, name, email,
+    phone: data["Contact number"],
+    pickup: data.Pickup,
+    destination: data.Destination,
+    trip_type: f.trip_type.value,
+    date: f.date.value,
+    time: f.time.value,
+    passengers: f.passengers.value,
+    requests: f.requests.value.trim(),
+    _honey: f._honey.value,
+  };
+
   submitBtn.disabled = true;
   submitBtn.textContent = "Sending…";
 
   try {
-    const res = await fetch(`https://formsubmit.co/ajax/${OWNER_EMAIL}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(data),
-    });
-    const result = await res.json().catch(() => ({}));
-    if (!res.ok || String(result.success) !== "true") {
-      throw new Error(result.message || `HTTP ${res.status}`);
+    let sent = false;
+    if (BOOKING_ENDPOINT) {
+      try {
+        sent = await sendToAppsScript(raw);
+      } catch (err) {
+        if (err.userFacing) throw err; // e.g. "Please check the contact number."
+        console.warn("Apps Script failed, using FormSubmit backup:", err);
+      }
     }
+    if (!sent) await sendToFormSubmit(data);
 
     document.getElementById("s-name").textContent = firstName;
     document.getElementById("s-ref").textContent = ref;
@@ -147,6 +164,10 @@ form.addEventListener("submit", async (e) => {
     success.scrollIntoView({ behavior: "smooth", block: "center" });
   } catch (err) {
     console.error("Booking failed:", err);
+    if (err.userFacing) {
+      showError(err.message);
+      return;
+    }
     if (/activat/i.test(err.message)) {
       // FormSubmit hasn't been activated yet: the owner must click the link in
       // the "Activate Form" email that FormSubmit just sent to OWNER_EMAIL.
@@ -159,6 +180,33 @@ form.addEventListener("submit", async (e) => {
     submitBtn.textContent = "Send Booking Request";
   }
 });
+
+// Main route: Google Apps Script. Sent as text/plain so the browser doesn't
+// need a CORS "preflight" (Apps Script can't answer those).
+async function sendToAppsScript(raw) {
+  const res = await fetch(BOOKING_ENDPOINT, { method: "POST", body: JSON.stringify(raw) });
+  const result = await res.json();
+  if (result.ok) return true;
+  const err = new Error(result.error || "Booking failed");
+  // Validation / rate-limit messages are meant for the customer; a "Server
+  // error" is not, so that one falls back to FormSubmit instead.
+  err.userFacing = Boolean(result.error) && result.error !== "Server error";
+  throw err;
+}
+
+// Backup route: FormSubmit.co emails the owner (and the customer's auto-reply).
+async function sendToFormSubmit(data) {
+  if (!OWNER_EMAIL || OWNER_EMAIL.startsWith("REPLACE_")) throw new Error("No backup email set");
+  const res = await fetch(`https://formsubmit.co/ajax/${OWNER_EMAIL}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify(data),
+  });
+  const result = await res.json().catch(() => ({}));
+  if (!res.ok || String(result.success) !== "true") {
+    throw new Error(result.message || `HTTP ${res.status}`);
+  }
+}
 
 document.getElementById("new-booking").addEventListener("click", () => {
   form.reset();
