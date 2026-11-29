@@ -2,7 +2,7 @@
 // 1) BOOKING_ENDPOINT: the Google Apps Script web app URL (ends in /exec).
 //    It emails the owner and customer, adds the booking to Notion and creates
 //    a Zammad ticket – 24/7, free. Leave "" to use only FormSubmit below.
-const BOOKING_ENDPOINT = "";
+const BOOKING_ENDPOINT = "https://script.google.com/macros/s/AKfycbxfSMZdDr1sGWCB4PbcKg8Kv7tav7lPxoAtI0AqcrKT7uUu4shiKJmWBfPoZzby02d8/exec";
 // 2) OWNER_EMAIL: backup route via FormSubmit.co if the Apps Script is down.
 //    You can paste FormSubmit's random alias string here instead of the email
 //    address so the address isn't visible in the code.
