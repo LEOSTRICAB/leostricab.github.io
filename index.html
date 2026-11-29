@@ -13,7 +13,11 @@
   <meta property="og:url" content="https://leostricab.github.io/">
   <meta property="og:title" content="Leo's Tricab – Reliable Rides, Every Time!">
   <meta property="og:description" content="Book a tricab ride in Tagbilaran City, Bohol.">
-  <meta property="og:image" content="https://leostricab.github.io/assets/logo.png">
+  <meta property="og:image" content="https://leostricab.github.io/assets/og-tricab.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Leo's Tricab, green tricycle Body #1325">
+  <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -22,7 +26,7 @@
     "description": "Tricab (tricycle) rides, round trips, Bohol tours and special trips in Tagbilaran City, Bohol.",
     "url": "https://leostricab.github.io/",
     "telephone": "+639919614644",
-    "image": "https://leostricab.github.io/assets/logo.png",
+    "image": ["https://leostricab.github.io/assets/tricab-1200.jpg", "https://leostricab.github.io/assets/logo.png"],
     "address": { "@type": "PostalAddress", "addressLocality": "Tagbilaran City", "addressRegion": "Bohol", "addressCountry": "PH" },
     "areaServed": "Tagbilaran City, Bohol",
     "openingHours": "Mo-Su 07:00-21:00"
@@ -30,8 +34,9 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/tricab-640.jpg" imagesrcset="assets/tricab-640.jpg 640w, assets/tricab-1200.jpg 1195w" imagesizes="(max-width: 860px) 92vw, 50vw">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 
@@ -41,6 +46,7 @@
         <img src="assets/wordmark.png" alt="Leo's Tricab" width="200" height="48">
       </a>
       <nav class="nav" aria-label="Main">
+        <a href="#why">Our Tricab</a>
         <a href="#services">Services</a>
         <a href="#fares">Fares</a>
         <a href="#contact">Contact</a>
@@ -53,45 +59,105 @@
 
     <!-- Hero -->
     <section class="hero">
+      <svg class="leaf leaf-a" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 10c50 20 80 70 60 130-50 10-110-20-130-70C60 40 70 20 100 10z"/></svg>
+      <svg class="leaf leaf-b" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 10c50 20 80 70 60 130-50 10-110-20-130-70C60 40 70 20 100 10z"/></svg>
       <div class="wrap hero-inner">
         <div class="hero-text">
-          <p class="eyebrow">Tagbilaran City, Bohol · Body #1325</p>
-          <h1>Reliable Rides, <span class="hl">Every Time!</span></h1>
-          <p class="lead">Hi! I'm Leo 😊 – your friendly local tricab driver. Book a ride around Tagbilaran, a round trip, or a custom tour of Bohol in just a minute.</p>
+          <p class="pill"><span class="dot" aria-hidden="true"></span> Open daily · 7 AM – 9 PM · Tagbilaran City</p>
+          <h1><span class="sakay">Sakay na!</span> Reliable rides, <span class="hl">every time.</span></h1>
+          <p class="lead">Hi! I'm Leo 😊 – your friendly local tricab driver in Tagbilaran City. Book a city ride, a round trip, or a custom Bohol tour in just a minute.</p>
           <div class="hero-actions">
-            <a href="#book" class="btn btn-yellow">Book a Ride</a>
-            <a href="tel:+639919614644" class="btn btn-ghost">📞 Call Leo</a>
+            <a href="#book" class="btn btn-yellow btn-lg">Book a Ride →</a>
+            <a href="tel:+639919614644" class="btn btn-ghost btn-lg">📞 Call Leo</a>
           </div>
-          <p class="hours">Open daily, 7:00 AM – 9:00 PM</p>
+          <ul class="trust" aria-label="Why customers choose us">
+            <li><b>🧼</b> Clean tricab</li>
+            <li><b>📍</b> Local driver</li>
+            <li><b>💬</b> Friendly service</li>
+          </ul>
         </div>
-        <div class="hero-logo">
-          <img src="assets/logo.png" alt="Leo's Tricab – Transport &amp; Booking logo" width="424" height="312">
+        <div class="hero-visual">
+          <div class="photo-blob">
+            <img src="assets/tricab-1200.jpg"
+                 srcset="assets/tricab-640.jpg 640w, assets/tricab-1200.jpg 1195w"
+                 sizes="(max-width: 860px) 92vw, 50vw"
+                 width="1195" height="896" fetchpriority="high"
+                 alt="Leo's Tricab, a shiny green tricycle with body number 1325, black canopy roof and black diamond-stitched seats">
+          </div>
+          <div class="sticker sticker-body" aria-hidden="true"><small>Body</small>#1325</div>
+          <div class="sticker sticker-logo" aria-hidden="true"><img src="assets/badge.png" alt="" width="72" height="72"></div>
+        </div>
+      </div>
+      <div class="road" aria-hidden="true"><span></span></div>
+    </section>
+
+    <!-- How it works -->
+    <section class="steps">
+      <div class="wrap steps-inner">
+        <div class="step reveal">
+          <span class="step-num">1</span>
+          <div><h3>Book online</h3><p>Fill in the form in under a minute.</p></div>
+        </div>
+        <div class="step-arrow" aria-hidden="true">→</div>
+        <div class="step reveal">
+          <span class="step-num">2</span>
+          <div><h3>Leo confirms</h3><p>He calls or texts you to confirm.</p></div>
+        </div>
+        <div class="step-arrow" aria-hidden="true">→</div>
+        <div class="step reveal">
+          <span class="step-num">3</span>
+          <div><h3>Sakay na! 🛺</h3><p>Enjoy a clean, comfy ride.</p></div>
         </div>
       </div>
     </section>
 
+    <!-- Why ride with Leo -->
+    <section id="why" class="section why">
+      <div class="wrap why-inner">
+        <div class="why-text reveal">
+          <p class="eyebrow">Meet your ride</p>
+          <h2>Clean, comfy – and it's the exact tricab that picks you up.</h2>
+          <p class="section-sub">No surprises: every booking is with this exact tricab, Body #1325, driven by Leo himself.</p>
+          <ul class="ride-points">
+            <li><i class="ico" aria-hidden="true">✨</i><span><b>Kept clean and shiny</b>, inside and out</span></li>
+            <li><i class="ico" aria-hidden="true">💺</i><span><b>Cushioned, diamond-stitched seats</b> for a comfy ride</span></li>
+            <li><i class="ico" aria-hidden="true">☂️</i><span><b>Covered roof</b> for sun and rain</span></li>
+            <li><i class="ico" aria-hidden="true">🔢</i><span><b>Easy to spot:</b> green tricab, Body #1325</span></li>
+          </ul>
+          <a href="#book" class="btn btn-green">Book this tricab</a>
+        </div>
+        <figure class="why-photo reveal">
+          <img src="assets/seats.jpg" width="700" height="700" loading="lazy"
+               alt="Close-up of the black diamond-stitched seats inside Leo's green tricab">
+          <figcaption>Look at those seats 👀</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <!-- Services -->
-    <section id="services" class="section">
+    <section id="services" class="section services">
+      <div class="wave wave-top" aria-hidden="true"></div>
       <div class="wrap">
-        <h2>What we offer</h2>
+        <p class="eyebrow">What we offer</p>
+        <h2>Wherever you're going in Bohol</h2>
         <p class="section-sub">One driver, one tricab, and friendly service from start to finish.</p>
         <div class="cards">
-          <article class="card">
+          <article class="card reveal">
             <div class="card-icon" aria-hidden="true">🛺</div>
             <h3>One-way rides</h3>
             <p>Quick trips around Tagbilaran City: to work, school, the market, the mall or your hotel.</p>
           </article>
-          <article class="card">
+          <article class="card reveal">
             <div class="card-icon" aria-hidden="true">🔁</div>
             <h3>Round trips</h3>
             <p>Need a ride there and back? Leo can take you and bring you home again.</p>
           </article>
-          <article class="card">
+          <article class="card card-feature reveal">
             <div class="card-icon" aria-hidden="true">🌴</div>
             <h3>Bohol tours</h3>
             <p>Customized tours around Bohol. Tell us where you'd like to go and we'll prepare a quotation.</p>
           </article>
-          <article class="card">
+          <article class="card reveal">
             <div class="card-icon" aria-hidden="true">🧳</div>
             <h3>Special trips</h3>
             <p>Port pickups, luggage runs and trips outside the city. The price is agreed before the trip.</p>
@@ -101,40 +167,52 @@
     </section>
 
     <!-- Fares -->
-    <section id="fares" class="section section-mint">
+    <section id="fares" class="section fares">
       <div class="wrap">
-        <h2>Fares</h2>
+        <p class="eyebrow">Fares</p>
+        <h2>Fair, official fares</h2>
         <p class="section-sub">We follow the official Tagbilaran City tricycle fare (provisional rate, effective September 28, 2026). Fares may change when the city updates them.</p>
         <div class="fare-grid">
-          <div class="fare-box">
-            <h3>Regular</h3>
-            <p class="price">₱20<span>.00</span></p>
-            <p>first km, then ₱2.00 per additional km</p>
+          <div class="ticket ticket-main reveal">
+            <div class="ticket-top">
+              <h3>Regular</h3>
+              <p class="price">₱20<span>.00</span></p>
+            </div>
+            <div class="ticket-bottom"><p>first km, then <b>₱2.00</b> per additional km</p></div>
           </div>
-          <div class="fare-box">
-            <h3>Students, seniors &amp; PWDs</h3>
-            <p class="price">₱16<span>.00</span></p>
-            <p>first km, then ₱1.60 per additional km (20% off)</p>
+          <div class="ticket reveal">
+            <div class="ticket-top">
+              <h3>Students, seniors &amp; PWDs</h3>
+              <p class="price">₱16<span>.00</span></p>
+            </div>
+            <div class="ticket-bottom"><p>first km, then <b>₱1.60</b> per additional km (20% off)</p></div>
           </div>
-          <div class="fare-box fare-list">
-            <h3>Other charges</h3>
-            <ul>
-              <li>Late-night from the wharf (10 PM – 4 AM): <b>+₱5.00</b></li>
-              <li>Luggage 10–25 kg: <b>₱10.00</b></li>
-              <li>Luggage 26–50 kg: <b>₱20.00</b></li>
-              <li>Tours &amp; special trips: <b>quoted before the trip</b></li>
-            </ul>
+          <div class="ticket ticket-list reveal">
+            <div class="ticket-top"><h3>Other charges</h3></div>
+            <div class="ticket-bottom">
+              <ul>
+                <li><span>Late-night from the wharf (10 PM – 4 AM)</span><b>+₱5.00</b></li>
+                <li><span>Luggage 10–25 kg</span><b>₱10.00</b></li>
+                <li><span>Luggage 26–50 kg</span><b>₱20.00</b></li>
+                <li><span>Tours &amp; special trips</span><b>quoted first</b></li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Booking -->
-    <section id="book" class="section">
+    <section id="book" class="section booking">
+      <svg class="leaf leaf-c" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 10c50 20 80 70 60 130-50 10-110-20-130-70C60 40 70 20 100 10z"/></svg>
       <div class="wrap narrow">
-        <h2>Book your ride</h2>
-        <p class="section-sub">Fill in the form and Leo will get back to you to confirm.</p>
+        <div class="booking-head">
+          <p class="eyebrow eyebrow-light">Book your ride</p>
+          <h2>Where are we going today?</h2>
+          <p class="section-sub">Fill in the form and Leo will get back to you to confirm.</p>
+        </div>
 
+        <div class="form-card">
         <div class="notice" role="note">
           <b>Please note:</b> bookings are <b>subject to driver confirmation</b>. Your ride is only confirmed once Leo messages or calls you back.
         </div>
@@ -164,10 +242,10 @@
 
           <fieldset class="trip-types">
             <legend>Trip type *</legend>
-            <label class="chip"><input type="radio" name="trip_type" value="One-way" required checked><span>One-way</span></label>
-            <label class="chip"><input type="radio" name="trip_type" value="Round trip"><span>Round trip</span></label>
-            <label class="chip"><input type="radio" name="trip_type" value="Tour"><span>Tour</span></label>
-            <label class="chip"><input type="radio" name="trip_type" value="Special trip"><span>Special trip</span></label>
+            <label class="chip"><input type="radio" name="trip_type" value="One-way" required checked><span>🛺 One-way</span></label>
+            <label class="chip"><input type="radio" name="trip_type" value="Round trip"><span>🔁 Round trip</span></label>
+            <label class="chip"><input type="radio" name="trip_type" value="Tour"><span>🌴 Tour</span></label>
+            <label class="chip"><input type="radio" name="trip_type" value="Special trip"><span>🧳 Special trip</span></label>
           </fieldset>
 
           <div class="grid-3">
@@ -203,20 +281,23 @@
           <div class="notice">Your ride is <b>not yet confirmed</b> until Leo gets back to you. Need it urgently? Call or text <a href="tel:+639919614644">0991 961 4644</a>.</div>
           <button type="button" class="btn btn-ghost-dark" id="new-booking">Make another booking</button>
         </div>
+        </div>
       </div>
     </section>
 
     <!-- Contact -->
-    <section id="contact" class="section section-green">
+    <section id="contact" class="section contact">
       <div class="wrap contact-inner">
-        <div>
-          <h2>Talk to Leo</h2>
-          <p>Questions, tours or urgent rides? Call or send a text message. Leo answers from 7:00 AM to 9:00 PM.</p>
-          <p class="phone-big">0991 961 4644</p>
-        </div>
-        <div class="contact-actions">
-          <a href="tel:+639919614644" class="btn btn-yellow">📞 Call Now</a>
-          <a href="sms:+639919614644" class="btn btn-ghost">💬 Send a Text</a>
+        <img class="contact-logo reveal" src="assets/logo.png" alt="Leo's Tricab – Transport &amp; Booking logo" width="424" height="312" loading="lazy">
+        <div class="contact-text reveal">
+          <p class="eyebrow eyebrow-dark">Talk to Leo</p>
+          <h2>Questions, tours or an urgent ride?</h2>
+          <p>Call or send a text message. Leo answers from <b>7:00 AM to 9:00 PM</b>.</p>
+          <a class="phone-big" href="tel:+639919614644">0991 961 4644</a>
+          <div class="contact-actions">
+            <a href="tel:+639919614644" class="btn btn-dark">📞 Call Now</a>
+            <a href="sms:+639919614644" class="btn btn-outline-dark">💬 Send a Text</a>
+          </div>
         </div>
       </div>
     </section>
@@ -224,6 +305,7 @@
   </main>
 
   <footer class="footer">
+    <div class="road road-footer" aria-hidden="true"><span></span></div>
     <div class="wrap footer-inner">
       <img src="assets/badge.png" alt="" width="48" height="48">
       <p>© <span id="year"></span> Leo's Tricab · Transport &amp; Booking · Tagbilaran City, Bohol · Body #1325</p>
@@ -231,8 +313,8 @@
   </footer>
 
   <!-- Sticky book button on phones -->
-  <a href="#book" class="sticky-book">Book Now</a>
+  <a href="#book" class="sticky-book">🛺 Book Now</a>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>

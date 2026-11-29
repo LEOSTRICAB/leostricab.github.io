@@ -29,6 +29,19 @@ if ("IntersectionObserver" in window) {
   new IntersectionObserver(([entry]) => {
     document.body.classList.toggle("at-booking", entry.isIntersecting);
   }, { threshold: 0.15 }).observe(bookSection);
+
+  // Gentle fade-in of sections as they scroll into view.
+  const reveals = document.querySelectorAll(".reveal");
+  const revealer = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) { e.target.classList.add("in"); revealer.unobserve(e.target); }
+    }
+  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+  reveals.forEach((el, i) => {
+    el.style.transitionDelay = `${(i % 4) * 80}ms`;
+    revealer.observe(el);
+  });
+  document.documentElement.classList.add("js");
 }
 
 function bookingRef() {
