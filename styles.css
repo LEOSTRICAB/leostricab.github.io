@@ -80,6 +80,7 @@ a { color: var(--green); }
 .topbar-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
 .brand img { width: 170px; height: auto; }
 .nav { display: flex; align-items: center; gap: 1.3rem; }
+.nav a { white-space: nowrap; }
 .nav a:not(.btn) { text-decoration: none; color: var(--charcoal); font-weight: 600; position: relative; }
 .nav a:not(.btn)::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 3px; border-radius: 3px;
@@ -354,6 +355,10 @@ input.invalid, textarea.invalid { border-color: #c62828; background: #fff6f6; }
 .js .why-photo.reveal.in img { transform: rotate(3deg); }
 
 /* ---------- Responsive ---------- */
+@media (max-width: 1000px) {
+  .nav { gap: 1rem; }
+  .nav a[href="#services"], .nav a[href="#fares"] { display: none; }
+}
 @media (max-width: 960px) {
   .cards { grid-template-columns: 1fr 1fr; }
   .fare-grid { grid-template-columns: 1fr 1fr; }
