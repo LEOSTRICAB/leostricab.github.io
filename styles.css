@@ -246,6 +246,24 @@ a { color: var(--green); }
 .ticket-list li:last-child { border-bottom: 0; }
 .ticket-list b { color: var(--charcoal); white-space: nowrap; }
 
+/* How to pay */
+.pay-note {
+  margin-top: 28px; display: grid; grid-template-columns: auto 1fr auto; gap: 20px; align-items: center;
+  background: var(--mint); border: 2px dashed #b9d9c3; border-radius: var(--radius); padding: 22px 26px;
+}
+.pay-icon {
+  width: 60px; height: 60px; border-radius: 50%; background: var(--yellow); display: grid; place-items: center;
+  font-size: 1.8rem; box-shadow: 0 4px 0 var(--yellow-dark);
+}
+.pay-note h3 { color: var(--green); margin-bottom: .25rem; }
+.pay-note p { margin: 0; color: var(--charcoal); }
+.pay-note .pay-fine { margin-top: .4rem; font-size: .88rem; color: var(--gray); }
+.pay-badges { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; max-width: 220px; justify-content: flex-end; }
+.pay-badges li {
+  background: var(--white); border: 1.5px solid #cfe0d4; border-radius: 999px; padding: .35rem .8rem;
+  font-weight: 700; font-size: .85rem; white-space: nowrap;
+}
+
 /* Booking */
 .booking {
   background:
@@ -391,7 +409,9 @@ input.invalid, textarea.invalid { border-color: #c62828; background: #fff6f6; }
   .section { padding: 60px 0; }
   .section-sub { margin-left: auto; margin-right: auto; }
   .services .wrap, .fares .wrap { text-align: center; }
-  .card, .ticket { text-align: left; }
+  .card, .ticket, .pay-note { text-align: left; }
+  .pay-note { grid-template-columns: auto 1fr; padding: 20px; }
+  .pay-badges { grid-column: 1 / -1; max-width: none; justify-content: flex-start; }
   .cards, .fare-grid, .grid-2 { grid-template-columns: 1fr; }
   .grid-3 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .grid-3 label:last-child { grid-column: 1 / -1; }
