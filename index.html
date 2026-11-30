@@ -36,7 +36,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/tricab-640.jpg" imagesrcset="assets/tricab-640.jpg 640w, assets/tricab-1200.jpg 1195w" imagesizes="(max-width: 860px) 92vw, 50vw">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
 
@@ -49,6 +49,7 @@
         <a href="#why">Our Tricab</a>
         <a href="#services">Services</a>
         <a href="#fares">Fares</a>
+        <a href="#help">Lost &amp; Found</a>
         <a href="#contact">Contact</a>
         <a href="#book" class="btn btn-small">Book Now</a>
       </nav>
@@ -285,6 +286,76 @@
       </div>
     </section>
 
+    <!-- Lost & Found / Feedback -->
+    <section id="help" class="section help">
+      <div class="wrap help-inner">
+        <div class="help-info reveal">
+          <p class="eyebrow">Lost &amp; found · Feedback</p>
+          <h2>Left something behind? Tell us how we did?</h2>
+          <p class="section-sub">Send it here and Leo will get back to you. You can also call or text <a href="tel:+639919614644">0991 961 4644</a>.</p>
+          <div class="policy">
+            <h3>🎒 If you left something in the tricab</h3>
+            <ul>
+              <li>Leo checks the seats and floor after every ride.</li>
+              <li>Tell us your ride date and time, pickup and destination, and describe the item.</li>
+              <li>To make sure it's yours, Leo will ask you to describe the item before returning it.</li>
+              <li>Pick it up at an agreed spot in Tagbilaran City, or Leo can drop it off (regular fare based on distance).</li>
+              <li>Unclaimed items are kept for 30 days.</li>
+            </ul>
+            <p class="policy-fine">We always try our best to return lost items, but Leo's Tricab can't be held responsible for items left behind.</p>
+          </div>
+        </div>
+
+        <div class="form-card help-card reveal">
+          <form id="report-form" novalidate>
+            <fieldset class="trip-types report-types">
+              <legend>What is this about? *</legend>
+              <label class="chip"><input type="radio" name="report_type" value="Lost item" required checked><span>🎒 Lost item</span></label>
+              <label class="chip"><input type="radio" name="report_type" value="Feedback"><span>💬 Feedback</span></label>
+            </fieldset>
+
+            <div class="grid-2">
+              <label>Your name *
+                <input type="text" name="name" autocomplete="name" required maxlength="80" placeholder="e.g. Maria Santos">
+              </label>
+              <label>Contact number *
+                <input type="tel" name="phone" autocomplete="tel" required inputmode="tel" pattern="^[0-9+\-\s()]{7,20}$" placeholder="e.g. 0917 123 4567">
+              </label>
+            </div>
+
+            <label>Email <span class="opt">(optional – for a confirmation email)</span>
+              <input type="email" name="email" autocomplete="email" maxlength="100" placeholder="you@example.com">
+            </label>
+
+            <div class="grid-2">
+              <label>Date of your ride <span class="opt">(if you know it)</span>
+                <input type="date" name="ride_date">
+              </label>
+              <label>Pickup → destination <span class="opt">(optional)</span>
+                <input type="text" name="route" maxlength="150" placeholder="e.g. Port → Dao">
+              </label>
+            </div>
+
+            <label><span class="msg-label">Describe the item *</span>
+              <textarea name="message" rows="4" required maxlength="1000" placeholder="Color, brand, what's inside, where you sat…"></textarea>
+            </label>
+
+            <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <p class="form-error" id="report-error" role="alert" hidden></p>
+            <button type="submit" class="btn btn-green btn-block" id="report-btn">Send to Leo</button>
+          </form>
+
+          <div class="success" id="report-success" hidden tabindex="-1">
+            <div class="success-icon" aria-hidden="true">🙏</div>
+            <h3>Salamat, <span id="r-name"></span>!</h3>
+            <p id="r-text"></p>
+            <p class="s-email" id="r-email" hidden>A copy has been sent to your email.</p>
+            <button type="button" class="btn btn-ghost-dark" id="report-again">Send another</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Contact -->
     <section id="contact" class="section contact">
       <div class="wrap contact-inner">
@@ -297,6 +368,10 @@
           <div class="contact-actions">
             <a href="tel:+639919614644" class="btn btn-dark">📞 Call Now</a>
             <a href="sms:+639919614644" class="btn btn-outline-dark">💬 Send a Text</a>
+          </div>
+          <div class="qr-box">
+            <img src="assets/qr-book.png" width="120" height="120" loading="lazy" alt="QR code that opens the Leo's Tricab booking form">
+            <p><b>On a computer?</b> Scan with your phone to book on the go.</p>
           </div>
         </div>
       </div>
@@ -315,6 +390,6 @@
   <!-- Sticky book button on phones -->
   <a href="#book" class="sticky-book">🛺 Book Now</a>
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>

@@ -227,3 +227,131 @@ document.getElementById("new-booking").addEventListener("click", () => {
   form.hidden = false;
   form.elements.name.focus();
 });
+
+// ===== Lost & Found / Feedback form =====
+const reportForm = document.getElementById("report-form");
+const reportError = document.getElementById("report-error");
+const reportBtn = document.getElementById("report-btn");
+const reportSuccess = document.getElementById("report-success");
+const msgLabel = reportForm.querySelector(".msg-label");
+
+const REPORT_TEXT = {
+  "Lost item": {
+    label: "Describe the item *",
+    placeholder: "Color, brand, what's inside, where you sat…",
+    thanks: "Leo will check the tricab and get back to you as soon as he can. To make sure it's yours, he may ask you to describe the item.",
+  },
+  "Feedback": {
+    label: "Your feedback *",
+    placeholder: "Tell us what went well or what we can do better 😊",
+    thanks: "Thank you for helping us improve! Leo reads every message and may contact you if he has questions.",
+  },
+};
+
+function reportType() { return reportForm.elements.report_type.value; }
+
+function updateReportLabels() {
+  const t = REPORT_TEXT[reportType()];
+  msgLabel.textContent = t.label;
+  reportForm.elements.message.placeholder = t.placeholder;
+}
+reportForm.addEventListener("change", (e) => {
+  if (e.target.name === "report_type") updateReportLabels();
+});
+reportForm.elements.ride_date.max = dateInput.min; // ride already happened: today or earlier
+
+function showReportError(message) {
+  reportError.textContent = message;
+  reportError.hidden = false;
+  reportError.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+reportForm.addEventListener("input", (e) => {
+  if (e.target.classList.contains("invalid") && e.target.checkValidity()) e.target.classList.remove("invalid");
+});
+
+reportForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  reportError.hidden = true;
+
+  let firstBad = null;
+  for (const el of reportForm.querySelectorAll("input:not(.honey):not([type=radio]), textarea")) {
+    const bad = !el.checkValidity() || (el.required && !el.value.trim());
+    el.classList.toggle("invalid", bad);
+    if (bad && !firstBad) firstBad = el;
+  }
+  if (firstBad) {
+    firstBad.focus();
+    const label = firstBad.closest("label");
+    const name = label ? label.textContent.split("*")[0].split("(")[0].trim() : "this field";
+    return showReportError(`Please check "${name}".`);
+  }
+
+  const f = reportForm.elements;
+  const type = reportType();
+  const name = f.name.value.trim();
+  const email = f.email.value.trim();
+  const raw = {
+    kind: "report",
+    report_type: type,
+    name,
+    phone: f.phone.value.trim(),
+    email,
+    ride_date: f.ride_date.value,
+    route: f.route.value.trim(),
+    message: f.message.value.trim(),
+    _honey: f._honey.value,
+  };
+  // Backup (FormSubmit) version of the same message
+  const data = {
+    "Type": type,
+    "Name": name,
+    "Contact number": raw.phone,
+    "Email": email || "(not given)",
+    "Ride date": raw.ride_date ? niceDate(raw.ride_date) : "(not given)",
+    "Pickup → destination": raw.route || "(not given)",
+    "Message": raw.message,
+    _subject: `${type === "Lost item" ? "🎒 Lost item report" : "💬 Feedback"} – ${name}`,
+    _template: "table",
+    _captcha: "false",
+    _honey: raw._honey,
+  };
+  if (email) data.email = email;
+
+  reportBtn.disabled = true;
+  reportBtn.textContent = "Sending…";
+  try {
+    let sent = false;
+    if (BOOKING_ENDPOINT) {
+      try {
+        sent = await sendToAppsScript(raw);
+      } catch (err) {
+        if (err.userFacing) throw err;
+        console.warn("Apps Script failed, using FormSubmit backup:", err);
+      }
+    }
+    if (!sent) await sendToFormSubmit(data);
+
+    document.getElementById("r-name").textContent = name.split(/\s+/)[0];
+    document.getElementById("r-text").textContent = REPORT_TEXT[type].thanks;
+    document.getElementById("r-email").hidden = !email || !BOOKING_ENDPOINT;
+    reportForm.hidden = true;
+    reportSuccess.hidden = false;
+    reportSuccess.focus();
+  } catch (err) {
+    console.error("Report failed:", err);
+    showReportError(err.userFacing ? err.message
+      : "Sorry, we couldn't send this right now. Please call or text Leo at " + BUSINESS_PHONE + ".");
+  } finally {
+    reportBtn.disabled = false;
+    reportBtn.textContent = "Send to Leo";
+  }
+});
+
+document.getElementById("report-again").addEventListener("click", () => {
+  reportForm.reset();
+  updateReportLabels();
+  reportSuccess.hidden = true;
+  reportForm.hidden = false;
+  reportForm.elements.name.focus();
+});
